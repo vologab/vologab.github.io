@@ -13,6 +13,7 @@ const nav = [
   { href: '/', label: 'About' },
   { href: '/cv/', label: 'CV' },
   { href: '/works/', label: 'Works' },
+  { href: '/blog/', label: 'Blog' },
 ];
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -105,6 +106,15 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .post-list { list-style: none; padding: 0; }
   .post-list li { margin-bottom: 1.25rem; }
   article img { max-width: 100%; height: auto; }
+  .post h2 { border: 0; padding: 0; margin-top: 2.5rem; font-size: 1.35rem; }
+  .post p > img { display: block; margin: 1.75rem auto 0.5rem; border-radius: 6px; }
+  .post p > img + em { display: block; color: var(--muted); font-size: 0.9rem; font-style: normal; text-align: center; margin-bottom: 1.75rem; }
+  .post blockquote { margin: 1.5rem 0; padding: 0.1rem 1.1rem; border-left: 3px solid var(--accent); font-size: 1.1rem; }
+  .post table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+  .post th, .post td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .post th { color: var(--muted); font-weight: 600; }
+  .post :not(pre) > code { font-size: 0.9em; padding: 0.1em 0.3em; border: 1px solid var(--line); border-radius: 4px; }
+  .post mark { background: #ffe58a; color: #1d1c1a; padding: 0 0.2em; }
   pre { padding: 1rem; overflow-x: auto; border-radius: 6px; font-size: 0.9rem; }
   @media print {
     header nav, footer { display: none; }

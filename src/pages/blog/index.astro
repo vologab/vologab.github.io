@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../data/posts';
+
+const posts = await getPosts();
+const fmt = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<Base title="Blog" description="Personal blog posts.">
+  <h1>Blog</h1>
+  {posts.length === 0 && <p class="muted">No posts yet.</p>}
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+        <span class="muted"> · {fmt.format(post.data.date)}{post.data.draft && ' · draft'}</span>
+        <div class="muted">{post.data.description}</div>
+      </li>
+    ))}
+  </ul>
+</Base>
