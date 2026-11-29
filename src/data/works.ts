@@ -22,12 +22,6 @@ export const projects: Project[] = [
       'Home inventory for the things you own: tools, electronics, warranties, collections and shared household items. Works offline on web, Android and iOS.',
   },
   {
-    name: 'Mazir',
-    url: 'https://mazir.club',
-    description:
-      "Plans a week of meals for a household or a group: shared plans, per-person allergen cross-checks, a shopping list built from the plan, and nutrition totals. Works offline, on web and Android.",
-  },
-  {
     name: 'Sentio',
     url: 'https://sntio.org',
     description:
