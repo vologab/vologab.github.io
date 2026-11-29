@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, papers } from '../data/works';
+
+const host = (url: string) => new URL(url).host;
+---
+
+<Base title="Works" description="Web projects, apps and physics papers.">
+  <h1>Works</h1>
+
+  <h2>Web projects and apps</h2>
+  {projects.map((p) => (
+    <div class="entry">
+      <div class="entry-head">
+        <h3><a href={p.url}>{p.name}</a></h3>
+        <span class="muted">{host(p.url)}</span>
+      </div>
+      <p>{p.description}</p>
+    </div>
+  ))}
+
+  <h2>Physics</h2>
+  {papers.map((p) => (
+    <div class="entry">
+      <div class="entry-head">
+        <h3><a href={p.url}>{p.title}</a></h3>
+        <span class="muted">{p.year}</span>
+      </div>
+      <p>{p.authors}</p>
+      <p class="muted">{p.venue}</p>
+    </div>
+  ))}
+</Base>

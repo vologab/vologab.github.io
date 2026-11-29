@@ -1,0 +1,113 @@
+---
+import resume from '../data/resume.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const name = resume.basics.name;
+const { title, description = resume.basics.summary } = Astro.props;
+const pageTitle = title ? `${title} · ${name}` : name;
+const nav = [
+  { href: '/', label: 'About' },
+  { href: '/cv/', label: 'CV' },
+  { href: '/works/', label: 'Works' },
+];
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">{name}</a>
+      <nav>
+        {nav.map((item) => (
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+        ))}
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      {resume.basics.profiles.map((p) => (
+        <a href={p.url} rel="me noopener">{p.network}</a>
+      ))}
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfaf8;
+    --fg: #1d1c1a;
+    --muted: #6b6862;
+    --line: #e4e1db;
+    --accent: #1f5fbf;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514;
+      --fg: #e9e6e0;
+      --muted: #9c988f;
+      --line: #2e2d2a;
+      --accent: #8ab4f8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 44rem;
+    padding: 0 1.25rem;
+    background: var(--bg);
+    color: var(--fg);
+    font: 1.0625rem/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 0.15em; }
+  h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+  h1 { font-size: 1.9rem; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 1rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 0; }
+  header {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+    justify-content: space-between; align-items: baseline;
+    padding: 1.75rem 0; margin-bottom: 2rem; border-bottom: 1px solid var(--line);
+  }
+  .brand { font-weight: 650; color: var(--fg); text-decoration: none; }
+  nav { display: flex; gap: 1.1rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--fg); }
+  footer {
+    display: flex; gap: 1.1rem; margin-top: 4rem; padding: 1.5rem 0 2.5rem;
+    border-top: 1px solid var(--line); font-size: 0.95rem;
+  }
+  .muted { color: var(--muted); }
+  .lead { font-size: 1.15rem; }
+  .entry { margin-bottom: 1.75rem; }
+  .entry-head { display: flex; flex-wrap: wrap; gap: 0 1rem; justify-content: space-between; align-items: baseline; }
+  .entry-head .muted { font-size: 0.92rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .entry p { margin: 0.35rem 0; }
+  .entry ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+  .tags li { font-size: 0.85rem; padding: 0.1rem 0.55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .post-list { list-style: none; padding: 0; }
+  .post-list li { margin-bottom: 1.25rem; }
+  article img { max-width: 100%; height: auto; }
+  pre { padding: 1rem; overflow-x: auto; border-radius: 6px; font-size: 0.9rem; }
+  @media print {
+    header nav, footer { display: none; }
+    body { max-width: none; font-size: 11pt; }
+  }
+</style>

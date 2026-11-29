@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import resume from '../data/resume.json';
+
+const { basics, work, education, skills, publications, languages } = resume;
+
+// Dates in resume.json are "YYYY-MM-DD", "YYYY", or missing (= ongoing).
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function fmtDate(value?: string) {
+  if (!value) return 'Present';
+  const [year, month] = value.split('-');
+  return month ? `${months[Number(month) - 1]} ${year}` : year;
+}
+function range(start?: string, end?: string, openEnded = true) {
+  if (!start) return '';
+  if (!end && !openEnded) return fmtDate(start);
+  return `${fmtDate(start)} – ${fmtDate(end)}`;
+}
+---
+
+<Base title="CV">
+  <h1>{basics.name}</h1>
+  <p class="muted">{basics.label} · {basics.location.city}</p>
+  <p>{basics.summary}</p>
+
+  <h2>Experience</h2>
+  {work.map((job) => (
+    <div class="entry">
+      <div class="entry-head">
+        <h3>
+          {job.position},{' '}
+          {job.website ? <a href={job.website}>{job.company}</a> : job.company}
+        </h3>
+        <span class="muted">{range(job.startDate, job.endDate)}</span>
+      </div>
+      {job.summary && <p>{job.summary}</p>}
+      {job.highlights?.length > 0 && (
+        <ul>
+          {job.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+      )}
+    </div>
+  ))}
+
+  <h2>Skills</h2>
+  {skills.map((group) => (
+    <div class="entry">
+      <h3>{group.name}</h3>
+      <ul class="tags">
+        {group.keywords.map((k) => <li>{k}</li>)}
+      </ul>
+    </div>
+  ))}
+
+  <h2>Education and courses</h2>
+  {education.map((ed) => (
+    <div class="entry">
+      <div class="entry-head">
+        <h3>
+          {ed.studyType}, {ed.area}
+        </h3>
+        <span class="muted">{range(ed.startDate, ed.endDate, false)}</span>
+      </div>
+      <p>{ed.url ? <a href={ed.url}>{ed.institution}</a> : ed.institution}</p>
+      {ed.summary && <p class="muted">{ed.summary}</p>}
+    </div>
+  ))}
+
+  <h2>Publications</h2>
+  {publications.map((pub) => (
+    <div class="entry">
+      <div class="entry-head">
+        <h3>{pub.website ? <a href={pub.website}>{pub.name}</a> : pub.name}</h3>
+        <span class="muted">{pub.releaseDate}</span>
+      </div>
+      <p class="muted">{pub.publisher}</p>
+      {pub.summary && <p>{pub.summary}</p>}
+    </div>
+  ))}
+
+  <h2>Languages</h2>
+  <p>{languages.map((l) => `${l.language} (${l.level})`).join(', ')}</p>
+</Base>

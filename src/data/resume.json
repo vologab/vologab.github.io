@@ -1,0 +1,429 @@
+{
+  "basics": {
+    "label": "Software engineer",
+    "name": "Vladimir Bloshchitsyn",
+    "summary": "Senior Software Engineer with 20+ years of experience spanning platform engineering, backend systems, and team leadership. Track record of leading full platform rewrites, building scalable microservice architectures, and establishing engineering quality practices across global teams.",
+    "location": {
+      "city": "Berlin",
+      "countryCode": "DE"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "vologab",
+        "url": "https://github.com/vologab"
+      },
+      {
+        "network": "Twitter",
+        "username": "vblosh",
+        "url": "https://twitter.com/vblosh"
+      },
+      {
+        "network": "Linkedin",
+        "username": "vladimir-bloshchitsyn-86555653",
+        "url": "https://www.linkedin.com/in/vladimir-bloshchitsyn-86555653/"
+      }
+    ],
+    "url": "https://www.linkedin.com/in/vladimir-bloshchitsyn-86555653/"
+  },
+  "work": [
+    {
+      "company": "DeliveryHero",
+      "website": "https://deliveryhero.com/",
+      "position": "Software engineer",
+      "startDate": "2020-05-11",
+      "summary": "Core member of the platform engineering organization, building foundational services used across Delivery Hero's global engineering community.",
+      "highlights": [
+        "Designed and built core services for a Plugin-Based Micro-Frontend platform serving multiple brands",
+        "Managed infrastructure with Terraform and Serverless framework, implementing infrastructure-as-code practices",
+        "Built observability stack with golden signals dashboards, improving reliability across backend services",
+        "Led web developer assessment program, evaluating engineering quality across teams",
+        "Led multiple cross-team projects end-to-end within a global engineering organization"
+      ]
+    },
+    {
+      "company": "Bekitzur LLC",
+      "website": "https://bekitzur.com/",
+      "position": "Senior web developer",
+      "startDate": "2016-11-01",
+      "endDate": "2020-05-11",
+      "summary": "Software engineering consultancy. Led and contributed to multiple client projects across diverse industries — from IoT platforms to SaaS and healthtech.",
+      "highlights": [
+        "Participating in multiple company projects",
+        "Working on web-developers assessments program preparation"
+      ]
+    },
+    {
+      "company": "AppClose, Inc",
+      "website": "https://appclose.com/",
+      "position": "Backend team lead",
+      "startDate": "2020-01-01",
+      "endDate": "2020-03-18",
+      "summary": "Designed backend architecture for a CRM platform with payments integration for attorneys.",
+      "highlights": [
+        "CRM with payments support for attorneys",
+        "GraphQL node.js server with PostgreSQL as primary database",
+        "Unit/Api tests for project",
+        "Design and implementation of project architecture"
+      ]
+    },
+    {
+      "company": "GaliHealth, Inc",
+      "website": "https://galihealth.com/",
+      "position": "Fullstack web developer",
+      "startDate": "2019-10-01",
+      "endDate": "2019-12-20",
+      "summary": "Built serverless content automation pipeline for video processing and indexing.",
+      "highlights": [
+        "Serverless (AWS Lambda) pipeline for processing video from youtube and instagram",
+        "Saving video transcriptions to ElasticSearch for ability to make full-text search",
+        "Adding ability to search and convert content to specific form"
+      ]
+    },
+    {
+      "company": "Thinfilm Electronics",
+      "website": "https://cnect.thinfilmnfc.com",
+      "position": "Backend team lead",
+      "startDate": "2018-02-01",
+      "endDate": "2019-09-01",
+      "summary": "I led the process of platform redesign and creating the new architecture. The updated platform was built using modern technologies for a short period",
+      "highlights": [
+        "Architected the CNECT tag-based (NFC, QR) marketing platform from scratch: redirect server, management portal, and data enrichment services",
+        "Led backend team of 4 developers, owning system design, code quality, and delivery",
+        "Delivered initial platform version in 4 months"
+      ]
+    },
+    {
+      "company": "CaaStle",
+      "website": "https://www.caastle.com",
+      "position": "Web developers team lead",
+      "startDate": "2017-05-01",
+      "endDate": "2018-02-01",
+      "summary": "Actively participate in platform generalization for the ability to use this platform as SaaS",
+      "highlights": [
+        "Converted frontend (including NodeJS middleware) of the Gwynnie Bee platform to support multiple tenants",
+        "Designed and implemented a code-sharing strategy across multiple brand projects",
+        "Proposed and prototyped NodeJS middleware redesign",
+        "Optimized frontend page performance"
+      ]
+    },
+    {
+      "company": "BeeWell project",
+      "website": "",
+      "position": "Fullstack Web developer",
+      "startDate": "2016-01-01",
+      "endDate": "2017-05-01",
+      "summary": "Internal Bekitzur LLC project. Insurance platform for direct communication between agencies and clients, with integrated quizzes, chats, and optimal offer delivery.",
+      "highlights": [
+        "Built full-stack MEAN application with real-time chat including mobile clients",
+        "Implemented CI/CD pipeline with TeamCity"
+      ]
+    },
+    {
+      "company": "T-Systems",
+      "website": "https://www.t-systems.com",
+      "position": "Fullstack web developer",
+      "startDate": "2016-01-01",
+      "endDate": "2016-11-01",
+      "summary": "Development web interface for IP network performance monitor",
+      "highlights": [
+        "IP networks performance monitoring system (PERRFAS+)",
+        "Migrating legacy app to SPA + REST API architecture",
+        "Add testing to project: unit + UI"
+      ]
+    },
+    {
+      "company": "CJSC MOBI.Money",
+      "website": "",
+      "position": "Web developer",
+      "startDate": "2015-06-01",
+      "endDate": "2016-01-01",
+      "summary": "Development and support of \"thin\" and \"thick\" shop windows corporate PHP-based frameworks (payment systems)",
+      "highlights": [
+        "Refactoring toward deeper insight (DDD)",
+        "\"Thin shopwindow\" framework redesign for compatibility with PCI DSS 3.1 (including CSRF tokens, security cookies, session IDs in URLs, etc.)"
+      ]
+    },
+    {
+      "company": "Carcopy",
+      "website": "",
+      "position": "Web developer",
+      "startDate": "2015-03-01",
+      "endDate": "2015-06-01",
+      "summary": "Development of service for automatic ad publishing to different national classifieds",
+      "highlights": [
+        "Development of Jquery Form data tracking plugin",
+        "On­line catalogs syncing software by item properties (not by unique IDs) [PHP PCNTL KO­ process wrapper, SQLite]",
+        "Service integration plugins for customer's sites based on opensource CMS (Joomla, Wordpress)"
+      ]
+    },
+    {
+      "company": "TESTET Co Ltd",
+      "website": "https://testsetspb.ru/",
+      "position": "Engineer",
+      "startDate": "2011-02-01",
+      "endDate": "2015-03-01",
+      "summary": "High voltage devices testing and engineering. The company’s ERP system development for business processes and product lifecycle management",
+      "highlights": [
+        "Created QR code marking software for quick product finding on the company’s web site (for staff and clients)",
+        "Development of online service for products diagnostics",
+        "Numerical simulation of high voltage devices: electrostatics, heat transfer [COMSOL Multiphysics], mechanical [AutoCAD Inventor]",
+        "Development of mathematical models for equipment testing"
+      ]
+    },
+    {
+      "company": "Saint­ Petersburg State University (Faculty of Physics)",
+      "website": "http://www.phys.spbu.ru/englishpages/",
+      "position": "Software engineer",
+      "startDate": "2008-01-01",
+      "endDate": "2011-01-01",
+      "summary": "Building numerical models for dielectric liquids, gas discharge physics",
+      "highlights": [
+        "Development of numerical methods for dielectric liquids in view of recombination and dissociation",
+        "Experimental image processing [MATLAB Image processing toolbox]",
+        "Particle tracking velocimetry algorithms development",
+        "Automatization of experiments with DSP/DAC boards and LabView National instruments platform",
+        "Maintenance of Department’s FreeBSD server",
+        "Web CMS development"
+      ]
+    },
+    {
+      "company": "SJLabs, Inc",
+      "website": "",
+      "position": "Software engineer",
+      "startDate": "2004-01-01",
+      "endDate": "2006-01-01",
+      "summary": "Testing SJPhone ­ VoIP phone software under Linux and Mac OS",
+      "highlights": [
+        "Maintenance of company’s Jabber server (under FreeBSD)",
+        "SJphone install.sh script development",
+        "SJPhone register service development"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Saint Petersburg State University",
+      "url": "http://english.spbu.ru/",
+      "area": "Applied Physics and Mathematics",
+      "studyType": "M.S.",
+      "gpa": "4.3",
+      "summary": "Master thesis: Numerical modeling high-voltage conductivity of dielectric liquids",
+      "courses": [
+        "Numerical methods",
+        "Physical experiments and experiments setups construction",
+        "Electrohydrodynamics",
+        "Gas-discharge physics",
+        "Particle Image Velocimetry",
+        "Mathematical physics"
+      ],
+      "startDate": "2002-01-01",
+      "endDate": "2008-06-01"
+    },
+    {
+      "institution": "Saint Petersburg State University",
+      "url": "http://english.spbu.ru/",
+      "area": "Applied Physics and Mathematics",
+      "studyType": "Bachelor",
+      "gpa": "4.3",
+      "summary": "Bachelor thesis: Computer simulation of ionic conductivity in liquid dielectrics",
+      "courses": [
+        "General physics",
+        "Statistical physics",
+        "Electrodynamics",
+        "Optics",
+        "Linear algebra",
+        "Mathematical analysis",
+        "Numerical methods"
+      ],
+      "startDate": "2002-01-01",
+      "endDate": "2008-06-01"
+    },
+    {
+      "institution": "Amazon Web Services",
+      "url": "https://www.certmetrics.com/amazon/public/transcript.aspx?transcript=LE81V54CCMRQQY9R",
+      "area": "Cloud Development",
+      "studyType": "AWS Certified Developer — Associate",
+      "courses": [
+        "AWS Services",
+        "AWS Lambda",
+        "AWS ELB/ALB",
+        "AWS SQS",
+        "AWS SNS"
+      ],
+      "startDate": "2017-10-01",
+      "endDate": "2019-10-01"
+    },
+    {
+      "institution": "Coursera: Andrew Ng and co: deeplearning.ai",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/62K6SZQ6PV9B",
+      "area": "Deep Learning",
+      "studyType": "Specialization",
+      "courses": [
+        "Neural Networks and Deep Learning",
+        "Improving Deep Neural Networks: Hyperparameter tuning, Regularization and Optimization",
+        "Structuring Machine Learning Projects",
+        "Convolutional Neural Networks",
+        "Sequence Models"
+      ],
+      "startDate": "2017"
+    },
+    {
+      "institution": "Coursera/ Andrew Ng/ Stanford University",
+      "url": "https://www.coursera.org/account/accomplishments/verify/ZMV434L8XJXN",
+      "area": "Machine Learning",
+      "studyType": "Course",
+      "courses": [
+        "Linear Regression and Gradient Descent",
+        "Logistic Regression and Classification",
+        "Neural Networks",
+        "Support Vector Machines",
+        "Unsupervised Learning and Clustering",
+        "Anomaly Detection",
+        "Recommender Systems"
+      ],
+      "startDate": "2016-01-01"
+    },
+    {
+      "institution": "Coursera/ National Research University Higher School of Economics & Yandex School of Data Analysis",
+      "url": "https://www.coursera.org/account/accomplishments/certificate/HF96QZFWTLRZ",
+      "area": "Machine Learning",
+      "studyType": "Course",
+      "courses": [
+        "Pandas and data preprocessing",
+        "Linear Models",
+        "Decision Trees and Random Forests",
+        "Gradient Boosting",
+        "Clustering",
+        "Dimensionality Reduction"
+      ],
+      "startDate": "2016-03-01"
+    },
+    {
+      "institution": "Coursera/ Moscow Institute of Physics and Technology and MAIL.RU group",
+      "url": "https://www.coursera.org/account/accomplishments/certificate/WXFRGCFBS9FL",
+      "area": "Go Programming",
+      "studyType": "Course",
+      "courses": [
+        "Async technics",
+        "Work with JSON and other dynamic structures",
+        "HTTP"
+      ],
+      "startDate": "2016-03-01"
+    },
+    {
+      "institution": "Stepik.org/ MAIL.RU group",
+      "url": "https://stepik.org/certificate/fb5488c43fbe27f12974db616444b1e2d1b12e54.pdf",
+      "area": "Web Security",
+      "studyType": "Course",
+      "courses": [
+        "Data gathering",
+        "Active analysis: port scanning",
+        "HTTP tools, MITM proxies",
+        "SQL Injections, Command injections",
+        "XSS",
+        "CSRF"
+      ],
+      "startDate": "2016-04-01"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Web Development",
+      "level": "advanced",
+      "keywords": [
+        "Go",
+        "Protobuf",
+        "gRPC",
+        "JavaScript",
+        "Node.JS",
+        "ExpressJS",
+        "NestJS",
+        "Angular.js",
+        "Angular",
+        "VueJS",
+        "PHP",
+        "Python",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Linux",
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "ElasticSearch",
+        "Serverless"
+      ]
+    },
+    {
+      "name": "Infrastructure",
+      "level": "advanced",
+      "keywords": [
+        "Terraform",
+        "Kubernetes",
+        "Serverless",
+        "Helm"
+      ]
+    },
+    {
+      "name": "Machine learning",
+      "level": "beginner",
+      "keywords": [
+        "scikit-learn",
+        "XGBoost",
+        "Jupyter notebooks",
+        "RStudio",
+        "Tensorflow",
+        "Keras",
+        "Cluster analysis",
+        "Computer vision"
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "name": "Charge formation in liquid dielectrics under the influence of electrostatic field",
+      "publisher": "Springer / Russian Electrical Engineering",
+      "releaseDate": "2007",
+      "website": "https://link.springer.com/article/10.3103/S1068375507050031",
+      "summary": "Systematization of electrization mechanisms in liquid dielectrics, their physical interpretations and mathematical descriptions (equilibrium and nonequilibrium, with and without diffusion currents)"
+    },
+    {
+      "name": "Analyzing one year data from fitness bracelet",
+      "publisher": "Habr",
+      "releaseDate": "2016",
+      "website": "https://habr.com/ru/post/464055/",
+      "summary": "Analyzing data from fitness bracelet Mi Band"
+    }
+  ],
+  "interests": [
+    {
+      "name": "Smart home and IoT",
+      "summary": "Do some automation in my home",
+      "keywords": [
+        "Home Assistant",
+        "Google Home",
+        "Smart bulbs"
+      ]
+    },
+    {
+      "name": "Running and hiking",
+      "summary": "Sport gives energy",
+      "keywords": [
+        "Marathons",
+        "ski"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Russian",
+      "level": "native"
+    },
+    {
+      "language": "English",
+      "level": "upper-intermediate"
+    }
+  ]
+}

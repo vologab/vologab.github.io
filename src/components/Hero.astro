@@ -1,0 +1,251 @@
+---
+// Front-page hero. The background is not an image file: it is a small
+// electrostatics computation drawn in the browser — the field of a
+// needle-over-plane electrode (field lines + equipotentials) with a
+// branching discharge that follows the field.
+interface Props {
+  name: string;
+  tagline: string;
+}
+const { name, tagline } = Astro.props;
+---
+
+<div class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1>{name}</h1>
+    <p>{tagline}</p>
+  </div>
+</div>
+
+<script>
+  type Charge = { x: number; y: number; q: number };
+
+  // Small seeded generator so the picture is the same on every visit.
+  function rng(seed: number) {
+    return () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function draw(canvas: HTMLCanvasElement) {
+    const box = canvas.parentElement!.getBoundingClientRect();
+    const W = box.width;
+    const H = box.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    const ctx = canvas.getContext('2d')!;
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const rand = rng(7);
+    const tip = { x: W * (W < 520 ? 0.8 : 0.72), y: H * 0.3 };
+    const plane = H * 0.9;
+
+    // Needle = line of charges above the tip; grounded plane = mirror charges.
+    const charges: Charge[] = [];
+    for (let y = tip.y; y > -60; y -= 8) {
+      charges.push({ x: tip.x, y, q: 1 });
+      charges.push({ x: tip.x, y: 2 * plane - y, q: -1 });
+    }
+    const field = (x: number, y: number) => {
+      let ex = 0;
+      let ey = 0;
+      for (const c of charges) {
+        const dx = x - c.x;
+        const dy = y - c.y;
+        const r2 = dx * dx + dy * dy + 1;
+        ex += (c.q * dx) / r2;
+        ey += (c.q * dy) / r2;
+      }
+      const m = Math.hypot(ex, ey) || 1;
+      return { x: ex / m, y: ey / m };
+    };
+    const inside = (x: number, y: number, pad: number) => x > -pad && x < W + pad && y > -pad && y < H + pad;
+
+    // Equipotentials: walk perpendicular to the field.
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(255,255,255,0.085)';
+    for (let d = 7; tip.y + d < plane - 4; d *= 1.42) {
+      for (const sign of [1, -1]) {
+        let x = tip.x;
+        let y = tip.y + d;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        for (let i = 0; i < 1400 && inside(x, y, 80) && y < plane; i++) {
+          const e = field(x, y);
+          x += -e.y * sign * 2.5;
+          y += e.x * sign * 2.5;
+          ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    // Field lines: start around the tip and along the needle, follow the field to the plane.
+    const starts: { x: number; y: number }[] = [];
+    for (let i = 0; i < 64; i++) {
+      const a = (i / 64) * Math.PI * 2 + rand() * 0.05;
+      starts.push({ x: tip.x + Math.cos(a) * 5, y: tip.y + Math.sin(a) * 5 });
+    }
+    for (let y = tip.y - 14; y > -40; y -= 11) {
+      starts.push({ x: tip.x - 4, y }, { x: tip.x + 4, y });
+    }
+    ctx.lineWidth = 0.9;
+    for (const s of starts) {
+      let { x, y } = s;
+      ctx.strokeStyle = `rgba(120,175,255,${0.14 + rand() * 0.26})`;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      for (let i = 0; i < 900 && inside(x, y, 60) && y < plane; i++) {
+        const e = field(x, y);
+        x += e.x * 2.5;
+        y += e.y * 2.5;
+        ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // Grounded plane.
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(0, plane);
+    ctx.lineTo(W, plane);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = -10; x < W + 10; x += 11) {
+      ctx.moveTo(x + 7, plane + 2);
+      ctx.lineTo(x, plane + 10);
+    }
+    ctx.stroke();
+
+    // Discharge: a random walk biased along the field, with side branches.
+    type Seg = { x1: number; y1: number; x2: number; y2: number; w: number };
+    const segs: Seg[] = [];
+    const grow = (x: number, y: number, w: number, life: number, lean: number) => {
+      for (let i = 0; i < life && y < plane; i++) {
+        const e = field(x, y);
+        const a = Math.atan2(e.y, e.x) + lean + (rand() - 0.5) * 1.5;
+        const len = 5 + rand() * 7;
+        const nx = x + Math.cos(a) * len;
+        const ny = Math.min(y + Math.sin(a) * len, plane);
+        segs.push({ x1: x, y1: y, x2: nx, y2: ny, w });
+        x = nx;
+        y = ny;
+        if (w > 0.5 && rand() < 0.16) {
+          grow(x, y, w * 0.5, 4 + Math.floor(rand() * 14), (rand() < 0.5 ? -1 : 1) * (0.5 + rand() * 0.5));
+        }
+      }
+    };
+    grow(tip.x, tip.y, 2, 400, 0);
+
+    for (const pass of [
+      { blur: 18, color: 'rgba(110,160,255,0.55)', scale: 2.2 },
+      { blur: 6, color: 'rgba(235,242,255,0.95)', scale: 1 },
+    ]) {
+      ctx.shadowColor = '#6f9dff';
+      ctx.shadowBlur = pass.blur;
+      ctx.strokeStyle = pass.color;
+      for (const s of segs) {
+        ctx.lineWidth = s.w * pass.scale;
+        ctx.beginPath();
+        ctx.moveTo(s.x1, s.y1);
+        ctx.lineTo(s.x2, s.y2);
+        ctx.stroke();
+      }
+    }
+    ctx.shadowBlur = 0;
+
+    // Corona glow at the tip, and the needle itself on top.
+    const glow = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 90);
+    glow.addColorStop(0, 'rgba(150,190,255,0.5)');
+    glow.addColorStop(0.25, 'rgba(110,150,255,0.14)');
+    glow.addColorStop(1, 'rgba(110,150,255,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(tip.x - 90, tip.y - 90, 180, 180);
+
+    const metal = ctx.createLinearGradient(tip.x - 4, 0, tip.x + 4, 0);
+    metal.addColorStop(0, '#5d6680');
+    metal.addColorStop(0.45, '#dfe5f5');
+    metal.addColorStop(1, '#4a5269');
+    ctx.fillStyle = metal;
+    ctx.beginPath();
+    ctx.moveTo(tip.x - 3.5, -5);
+    ctx.lineTo(tip.x - 3.5, tip.y - 22);
+    ctx.lineTo(tip.x, tip.y);
+    ctx.lineTo(tip.x + 3.5, tip.y - 22);
+    ctx.lineTo(tip.x + 3.5, -5);
+    ctx.fill();
+  }
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.hero canvas');
+  if (canvas) {
+    draw(canvas);
+    let timer: number | undefined;
+    new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => draw(canvas), 120);
+    }).observe(canvas.parentElement!);
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    height: 21rem;
+    margin: 0 0 2rem;
+    border-radius: 10px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 72% 30%, #1a2550 0%, #0c1024 55%, #070914 100%);
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem 1.6rem 3.2rem;
+    background: linear-gradient(90deg, rgba(7, 9, 20, 0.88) 0%, rgba(7, 9, 20, 0.55) 38%, rgba(7, 9, 20, 0) 62%);
+    color: #f1f3fa;
+  }
+  .hero-text h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    letter-spacing: -0.01em;
+  }
+  .hero-text p {
+    margin: 0.3rem 0 0;
+    color: #aab3cc;
+  }
+  @media (max-width: 34rem) {
+    /* On phones the discharge fills the lower half, so the name moves to the top-left. */
+    .hero-text {
+      justify-content: flex-start;
+      padding: 1.3rem 1.2rem;
+      background: linear-gradient(180deg, rgba(7, 9, 20, 0.6) 0%, rgba(7, 9, 20, 0) 45%);
+    }
+    .hero-text h1, .hero-text p { max-width: 68%; }
+  }
+  @media print {
+    .hero { height: auto; background: none; }
+    canvas { display: none; }
+    .hero-text { position: static; padding: 0; background: none; color: inherit; }
+    .hero-text p { color: inherit; }
+  }
+</style>
